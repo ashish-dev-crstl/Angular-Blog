@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "public": true,
+  "name": "ng-blog-seo",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist/ng-blog-seo/browser"
+      }
+    },
+    {
+      "src": "server.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*\\..*)",
+      "dest": "/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "server.ts"
+    }
+  ]
+}
